@@ -864,3 +864,29 @@ button:disabled {
         margin-bottom: 32px;
     }
 }
+
+.success-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 0.9rem;
+    background: var(--success);
+    color: var(--surface);
+    box-shadow: var(--shadow-sm);
+    border: none;
+}
+
+.success-btn:hover {
+    background: #116430;
+    box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 520px) {
+    .success-btn {
+        width: 100%;
+    }
+}

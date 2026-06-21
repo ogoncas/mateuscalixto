@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portal São Judas Tadeu</title>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#0F172A" />
+    
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -42,6 +45,11 @@
                     <h2>Entrar ou criar conta</h2>
                     <p>Acesse sua área com e-mail e senha.</p>
                 </div>
+                
+                <button class="btn-install success-btn" type="button" style="display: none; margin-bottom: 16px;">
+                    ✨ Instalar como Aplicativo
+                </button>
+
                 <div class="auth-toggle" role="tablist" aria-label="Alternar entre login e cadastro">
                     <button id="toggle-login" class="active" type="button" aria-pressed="true">Entrar</button>
                     <button id="toggle-register" type="button" aria-pressed="false">Cadastrar</button>
@@ -95,7 +103,7 @@
                         <input class="field" type="email" id="email" placeholder="seu@email.com" autocomplete="email" />
                     </div>
                     <div class="form-group">
-                        <label interpreter="none" for="password">Senha</label>
+                        <label for="password">Senha</label>
                         <input class="field" type="password" id="password" placeholder="••••••••" autocomplete="current-password" />
                     </div>
                     <button id="btn-auth" class="submit-btn" type="submit">Entrar</button>
@@ -117,6 +125,7 @@
                     </div>
                 </div>
                 <div class="toolbar-actions">
+                    <button class="btn-install success-btn" type="button" style="display: none;">Instalar App</button>
                     <button id="btn-refresh" class="ghost-btn" type="button">Atualizar</button>
                     <button id="btn-logout" class="danger-btn" type="button">Sair do portal</button>
                 </div>

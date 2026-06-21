@@ -714,3 +714,49 @@ document.getElementById("form-materiais").addEventListener("submit", async (even
         setBusy(btnAddMaterial, false);
     }
 });
+
+/* ==========================================================================
+   LOGICA PWA - INSTALACAO COMO APP
+   ========================================================================== */
+let deferredPrompt;
+const installButtons = document.querySelectorAll(".btn-install");
+
+// O navegador dispara este evento se a pagina preencher todos os requisitos de PWA
+window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    // Mostra todos os botoes de instalacao escondidos no HTML
+    installButtons.forEach(btn => btn.style.display = "inline-flex");
+});
+
+installButtons.forEach(btn => {
+    btn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        
+        // Dispara o prompt nativo do sistema operacional (Android, iOS, Windows, Mac)
+        deferredPrompt.prompt();
+        
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === "accepted") {
+            // Se o usuario aceitou instalar, esconde os botoes da interface
+            installButtons.forEach(b => b.style.display = "none");
+        }
+        deferredPrompt = null;
+    });
+});
+
+// Oculta os botoes caso o app ja tenha sido instalado com sucesso
+window.addEventListener("appinstalled", () => {
+    installButtons.forEach(btn => btn.style.display = "none");
+    deferredPrompt = null;
+    console.log("Portal São Judas Tadeu instalado com sucesso!");
+});
+
+// Registro do Service Worker obrigatório para PWA
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js")
+            .then(reg => console.log("Service Worker ativo e registrado!", reg.scope))
+            .catch(err => console.error("Falha ao registrar Service Worker:", err));
+    });
+}
