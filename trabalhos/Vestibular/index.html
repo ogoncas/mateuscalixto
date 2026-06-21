@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal São Judas Tadeu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="login-screen" class="auth-shell">
+        <section class="auth-card" aria-label="Acesso ao portal">
+            <aside class="auth-hero">
+                <div>
+                    <div class="brand-badge">Portal São Judas Tadeu</div>
+                    <h1>Organização Facilitada.</h1>
+                    <p>Um portal para avisos, atividades e materiais, conectando professores e alunos de forma simples e eficiente.</p>
+                </div>
+                <div class="hero-features" aria-hidden="true">
+                    <div class="hero-feature">
+                        <strong>Simples</strong>
+                        <span>Portal intuitivo e fácil de usar.</span>
+                    </div>
+                    <div class="hero-feature">
+                        <strong>Rápido</strong>
+                        <span>Sem delays ou travamentos.</span>
+                    </div>
+                    <div class="hero-feature">
+                        <strong>Seguro</strong>
+                        <span>Proteção contra acessos não autorizados.</span>
+                    </div>
+                    <div class="hero-feature">
+                        <strong>Eficiente</strong>
+                        <span>Sistema otimizado para melhor desempenho.</span>
+                    </div>
+                </div>
+            </aside>
+            <section class="auth-side">
+                <div class="auth-header">
+                    <h2>Entrar ou criar conta</h2>
+                    <p>Acesse sua área com e-mail e senha.</p>
+                </div>
+                <div class="auth-toggle" role="tablist" aria-label="Alternar entre login e cadastro">
+                    <button id="toggle-login" class="active" type="button" aria-pressed="true">Entrar</button>
+                    <button id="toggle-register" type="button" aria-pressed="false">Cadastrar</button>
+                </div>
+                <div id="auth-success" class="success-msg" role="status" aria-live="polite"></div>
+                <div id="auth-error" class="error-msg" role="alert"></div>
+                <form id="auth-form" class="form-stack">
+                    <div class="form-group" id="group-name" style="display:none;">
+                        <label for="nome">Nome completo</label>
+                        <input class="field" type="text" id="nome" placeholder="Ex: João Silva" autocomplete="name" />
+                    </div>
+                    <div class="form-group" id="group-role" style="display:none;">
+                        <label for="reg-role">Tipo de conta</label>
+                        <select class="select" id="reg-role">
+                            <option value="aluno">Aluno</option>
+                            <option value="professor">Professor</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="group-materia" style="display:none;">
+                        <label for="reg-materia">Matéria / disciplina</label>
+                        <select class="select" id="reg-materia">
+                            <option value="Matemática">Matemática</option>
+                            <option value="Português">Português</option>
+                            <option value="História">História</option>
+                            <option value="Geografia">Geografia</option>
+                            <option value="Física">Física</option>
+                            <option value="Química">Química</option>
+                            <option value="Biologia">Biologia</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="group-polo-aluno" style="display:none;">
+                        <label for="reg-polo-aluno">Polo de estudo</label>
+                        <select class="select" id="reg-polo-aluno">
+                            <option value="Polo Nova Iguaçu">Polo Nova Iguaçu</option>
+                            <option value="Polo Caxias">Polo Caxias</option>
+                            <option value="Polo Belford Roxo">Polo Belford Roxo</option>
+                            <option value="Polo Nilópolis">Polo Nilópolis</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="group-polo-prof" style="display:none;">
+                        <label>Polos de atuação</label>
+                        <div class="checkbox-group" id="reg-polo-prof">
+                            <label><input type="checkbox" value="Polo Nova Iguaçu" /> Polo Nova Iguaçu</label>
+                            <label><input type="checkbox" value="Polo Caxias" /> Polo Caxias</label>
+                            <label><input type="checkbox" value="Polo Belford Roxo" /> Polo Belford Roxo</label>
+                            <label><input type="checkbox" value="Polo Nilópolis" /> Polo Nilópolis</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input class="field" type="email" id="email" placeholder="seu@email.com" autocomplete="email" />
+                    </div>
+                    <div class="form-group">
+                        <label interpreter="none" for="password">Senha</label>
+                        <input class="field" type="password" id="password" placeholder="••••••••" autocomplete="current-password" />
+                    </div>
+                    <button id="btn-auth" class="submit-btn" type="submit">Entrar</button>
+                    <p class="muted-note">Desenvolvido com ❤️ pela equipe de TI</p>
+                </form>
+            </section>
+        </section>
+    </div>
+    <div id="dashboard-screen" class="container">
+        <main class="dashboard">
+            <header class="topbar">
+                <div class="profile-area">
+                    <h2 id="user-greeting">Bem-vindo(a)!</h2>
+                    <p id="user-email-display"></p>
+                    <div class="badge-row">
+                        <span class="badge badge-accent" id="user-role-badge">Carregando...</span>
+                        <span class="badge badge-success" id="user-materia-badge" style="display:none;"></span>
+                        <span class="badge badge-neutral" id="user-polo-badge" style="display:none;"></span>
+                    </div>
+                </div>
+                <div class="toolbar-actions">
+                    <button id="btn-refresh" class="ghost-btn" type="button">Atualizar</button>
+                    <button id="btn-logout" class="danger-btn" type="button">Sair do portal</button>
+                </div>
+            </header>
+            <div id="page-status" class="status-strip" aria-live="polite"></div>
+            <section class="toolbar" id="prof-polo-area" style="display:none;">
+                <div>
+                    <strong>Polo de Gerenciamento</strong>
+                    <div class="toolbar-label">Escolha o polo para visualizar e enviar conteúdos.</div>
+                </div>
+                <select class="select" id="filtro-polo-prof"></select>
+            </section>
+            <section class="toolbar" id="aluno-filter-area" style="display:none;">
+                <div>
+                    <strong>Filtrar conteúdos</strong>
+                    <div class="toolbar-label">Escolha a matéria que deseja visualizar.</div>
+                </div>
+                <select class="select" id="filtro-materia">
+                    <option value="Todos">Todas</option>
+                    <option value="Matemática">Matemática</option>
+                    <option value="Português">Português</option>
+                    <option value="História">História</option>
+                    <option value="Geografia">Geografia</option>
+                    <option value="Física">Física</option>
+                    <option value="Química">Química</option>
+                    <option value="Biologia">Biologia</option>
+                </select>
+            </section>
+            <section class="stats-grid" aria-label="Resumo do conteúdo">
+                <article class="stat-card">
+                    <div class="label">Avisos</div>
+                    <div class="value" id="count-avisos">0</div>
+                    <div class="hint">Publicações rápidas da disciplina.</div>
+                </article>
+                <article class="stat-card">
+                    <div class="label">Eventos</div>
+                    <div class="value" id="count-eventos">0</div>
+                    <div class="hint">Entregas, provas e lembretes.</div>
+                </article>
+                <article class="stat-card">
+                    <div class="label">Materiais</div>
+                    <div class="value" id="count-materiais">0</div>
+                    <div class="hint">Arquivos, links e apoios de estudo.</div>
+                </article>
+            </section>
+            <section class="grid">
+                <article class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Avisos da disciplina</h3>
+                            <small>Comunicações rápidas e importantes.</small>
+                        </div>
+                    </div>
+                    <form class="admin-only admin-form" id="form-avisos">
+                        <input class="field full-width" type="text" id="novo-aviso" placeholder="Digite o aviso..." />
+                        <button class="submit-btn" id="btn-add-aviso" type="submit">Adicionar</button>
+                    </form>
+                    <ul id="lista-avisos" class="list" aria-live="polite"></ul>
+                </article>
+                <article class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Calendário / atividades</h3>
+                            <small>Datas importantes da disciplina.</small>
+                        </div>
+                    </div>
+                    <form class="admin-only admin-form" id="form-eventos">
+                        <div class="inline-inputs full-width">
+                            <input class="field" type="date" id="data-evento" />
+                            <input class="field" type="text" id="desc-evento" placeholder="Nome do evento / entrega..." />
+                        </div>
+                        <button class="submit-btn" id="btn-add-evento" type="submit">Adicionar</button>
+                    </form>
+                    <ul id="lista-eventos" class="list" aria-live="polite"></ul>
+                </article>
+                <article class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Materiais de apoio</h3>
+                            <small>Links úteis e conteúdos complementares.</small>
+                        </div>
+                    </div>
+                    <form class="admin-only admin-form" id="form-materiais">
+                        <input class="field" type="text" id="titulo-material" placeholder="Título do material" />
+                        <input class="field" type="url" id="link-material" placeholder="URL do material" />
+                        <button class="submit-btn" id="btn-add-material" type="submit">Adicionar</button>
+                    </form>
+                    <ul id="lista-materiais" class="list" aria-live="polite"></ul>
+                </article>
+            </section>
+        </main>
+    </div>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
