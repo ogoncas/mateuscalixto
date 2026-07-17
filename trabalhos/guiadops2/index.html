@@ -385,7 +385,7 @@
 
     <header>
         <div class="brand">
-            <i class="fa-brands fa-playstation"></i>
+            <i class="fa-brands fa-playstation" aria-hidden="true"></i>
             <div>GUIA PS2 <span>0.4</span></div>
         </div>
 
@@ -395,28 +395,28 @@
             <a href="#ferramentas">Ferramentas</a>
             <a href="#ulaunch">uLaunchELF</a>
             <a href="#funtertainment">FMCB</a>
-            <a href="https://github.com/mateusgoncalves-rj/guiadoplaystation2" target="_blank">Github</a>
+            <a href="https://github.com/mateusgoncalves-rj/guiadoplaystation2" target="_blank" rel="noopener noreferrer">Github</a>
         </nav>
 
-        <button class="hamburger" aria-label="Menu">
-            <i class="fa-solid fa-bars-staggered"></i>
+        <button class="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+            <i class="fa-solid fa-bars-staggered" aria-hidden="true"></i>
         </button>
     </header>
 
-    <div class="mobile-menu">
+    <div class="mobile-menu" id="mobile-menu">
         <a href="#home" class="menu-link">Início</a>
         <a href="#opl" class="menu-link">OPL (Loader)</a>
         <a href="#ferramentas" class="menu-link">Ferramentas</a>
         <a href="#ulaunch" class="menu-link">uLaunchELF</a>
         <a href="#funtertainment" class="menu-link">FMCB / FunTuna</a>
-        <a href="https://github.com/mateusgoncalves-rj/guiadoplaystation2" target="_blank" class="menu-link">Github</a>
+        <a href="https://github.com/mateusgoncalves-rj/guiadoplaystation2" target="_blank" rel="noopener noreferrer" class="menu-link">Github</a>
     </div>
 
     <main>
 
         <section id="home">
             <div class="section-title">
-                <i class="fa-solid fa-gamepad"></i>
+                <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
                 <div>
                     <h2>Preservação Digital</h2>
                     <p style="font-size: 0.9rem; color: var(--secondary); text-transform: uppercase;">Guia Técnico</p>
@@ -428,7 +428,7 @@
             </p>
 
             <div class="alert-box alert-warn">
-                <i class="fa-solid fa-triangle-exclamation"></i>
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
                 <div>
                     <strong>Atenção:</strong> Procedimentos que envolvem formatação ou gravação no Memory Card podem resultar em perda de dados. Faça backup dos seus saves antes de começar.
                 </div>
@@ -437,10 +437,10 @@
 
         <section id="opl">
             <div class="section-title">
-                <i class="fa-solid fa-compact-disc"></i>
+                <i class="fa-solid fa-compact-disc" aria-hidden="true"></i>
                 <h2>OPL</h2>
-                <a href="https://github.com/ps2homebrew/Open-PS2-Loader/releases" target="_blank" class="badge-dl" style="margin-left: auto;">
-                    <i class="fa-solid fa-download"></i> Latest Build
+                <a href="https://github.com/ps2homebrew/Open-PS2-Loader/releases" target="_blank" rel="noopener noreferrer" class="badge-dl" style="margin-left: auto;">
+                    <i class="fa-solid fa-download" aria-hidden="true"></i> Latest Build
                 </a>
             </div>
 
@@ -448,17 +448,17 @@
 
             <div class="grid-container" style="margin-top: 25px;">
                 <div class="card">
-                    <h3><i class="fa-brands fa-usb" style="color:var(--text-body)"></i> USB 1.1</h3>
+                    <h3><i class="fa-brands fa-usb" style="color:var(--text-body)" aria-hidden="true"></i> USB 1.1</h3>
                     <p>Método mais simples, porém o mais lento. Vídeos (FMVs) podem travar devido à baixa velocidade da porta USB do console.</p>
                     <span style="font-size:0.8em; color:var(--accent-warn);">Desempenho: Baixo</span>
                 </div>
                 <div class="card" style="border-color: var(--secondary);">
-                    <h3><i class="fa-solid fa-network-wired" style="color:var(--primary)"></i> Rede SMB</h3>
+                    <h3><i class="fa-solid fa-network-wired" style="color:var(--primary)" aria-hidden="true"></i> Rede SMB</h3>
                     <p>O melhor equilíbrio para usuários de PS2 Slim. Carrega jogos via cabo de rede conectado ao PC ou Roteador. Velocidade excelente.</p>
                     <span style="font-size:0.8em; color:var(--primary);">Desempenho: Alto</span>
                 </div>
                 <div class="card">
-                    <h3><i class="fa-solid fa-hdd" style="color:var(--text-body)"></i> HD Interno</h3>
+                    <h3><i class="fa-solid fa-hdd" style="color:var(--text-body)" aria-hidden="true"></i> HD Interno</h3>
                     <p>Exclusivo para modelos FAT com Network Adapter. Velocidade superior ao disco original. Requer instalação física.</p>
                     <span style="font-size:0.8em; color:var(--accent-green);">Desempenho: Máximo</span>
                 </div>
@@ -467,7 +467,7 @@
             <br>
             <h3>Configuração SMB (Resumo)</h3>
             <div class="alert-box alert-tip">
-                <i class="fa-solid fa-lightbulb"></i>
+                <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
                 <div>
                     <strong>Dica de Ouro:</strong> Se encontrar o <strong>Erro 300</strong>, seu firewall está bloqueando a conexão. Libere a porta <strong>445 (TCP)</strong>.
                 </div>
@@ -483,21 +483,21 @@
 
         <section id="ferramentas">
             <div class="section-title">
-                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
                 <h2>Toolbox & Emulação</h2>
             </div>
 
             <div class="grid-container">
                 <div class="card">
-                    <h3>OPL Manager <a href="https://oplmanager.com/" target="_blank" class="badge-dl"><i class="fa-solid fa-download"></i></a></h3>
+                    <h3>OPL Manager <a href="https://oplmanager.com/" target="_blank" rel="noopener noreferrer" class="badge-dl"><i class="fa-solid fa-download" aria-hidden="true"></i></a></h3>
                     <p>Gerenciador de biblioteca. Baixa capas (Artworks), renomeia ISOs corretamente e cria arquivos de configuração.</p>
                 </div>
                 <div class="card">
-                    <h3>POPStarter (PS1) <a href="#" class="badge-dl"><i class="fa-solid fa-book"></i> Wiki</a></h3>
+                    <h3>POPStarter (PS1) <a href="https://ps2-home.com/forum/viewtopic.php?t=144" class="badge-dl"><i class="fa-solid fa-book" aria-hidden="true"></i> Wiki</a></h3>
                     <p>Emulador de PS1 integrado ao OPL. Necessário converter jogos <code>.BIN/.CUE</code> para formato <code>.VCD</code>.</p>
                 </div>
                 <div class="card">
-                    <h3>Repositório ISOs <a href="repositorios.html" target="_blank" class="badge-dl"><i class="fa-solid fa-box-archive"></i> Archive</a></h3>
+                    <h3>Repositório ISOs <a href="repositorios.html" rel="noopener noreferrer" class="badge-dl"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Archive</a></h3>
                     <p>Banco de dados de preservação (Redump). Necessário cadastro gratuito no Internet Archive para download.</p>
                 </div>
             </div>
@@ -505,7 +505,7 @@
 
         <section id="ulaunch">
             <div class="section-title">
-                <i class="fa-solid fa-folder-tree"></i>
+                <i class="fa-solid fa-folder-tree" aria-hidden="true"></i>
                 <h2>uLaunchELF (File Manager)</h2>
             </div>
             <p>O gerenciador de arquivos essencial. Use para copiar saves entre Memory Card e USB.</p>
@@ -523,7 +523,7 @@
 
         <section id="funtertainment">
             <div class="section-title">
-                <i class="fa-solid fa-microchip"></i>
+                <i class="fa-solid fa-microchip" aria-hidden="true"></i>
                 <h2>Exploits (FMCB & FunTuna)</h2>
             </div>
             
@@ -531,12 +531,12 @@
                 <div class="card">
                     <h3>Free McBoot</h3>
                     <p>Para todos os modelos FAT e Slims até a série 7xxxx. Inicia automaticamente ao ligar o console.</p>
-                    <a href="https://github.com/israpps/FreeMcBoot-Installer" target="_blank" class="btn-action">Github Repo</a>
+                    <a href="https://github.com/israpps/FreeMcBoot-Installer" target="_blank" rel="noopener noreferrer" class="btn-action">Github Repo</a>
                 </div>
                 <div class="card">
                     <h3>FunTuna</h3>
                     <p>Solução para Slims da série 9xxxx. Requer execução manual via Browser > Memory Card para ativar.</p>
-                    <a href="https://github.com/israpps/Funtuna-Fork" target="_blank" class="btn-action">Github Repo</a>
+                    <a href="https://github.com/israpps/Funtuna-Fork" target="_blank" rel="noopener noreferrer" class="btn-action">Github Repo</a>
                 </div>
             </div>
         </section>
@@ -545,7 +545,7 @@
 
     <footer>
         <button id="download-page-btn" class="btn-offline">
-            <i class="fa-solid fa-download"></i> Baixar Versão Offline
+            <i class="fa-solid fa-download" aria-hidden="true"></i> Baixar Versão Offline
         </button>
         <p style="margin-top: 20px; font-size: 0.8rem; color: #555;">
             Guia desenvolvido para fins educacionais e de preservação histórica.
@@ -561,8 +561,12 @@
         function toggleMenu() {
             mobileMenu.classList.toggle('active');
             const icon = hamburger.querySelector('i');
-            
-            if (mobileMenu.classList.contains('active')) {
+            const isOpen = mobileMenu.classList.contains('active');
+
+            hamburger.setAttribute('aria-expanded', String(isOpen));
+            hamburger.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+
+            if (isOpen) {
                 icon.classList.remove('fa-bars-staggered');
                 icon.classList.add('fa-xmark');
             } else {
