@@ -1,176 +1,76 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const burger = $('#hamburger'), nav = $('#nav'), header = $('#header');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* ==========================================================================
-       1. CONTROLE DO MENU HAMBÚRGUER (MOBILE DRAWER)
-       ========================================================================== */
-    const hamburger = document.querySelector('.hamburger');
-    const navList = document.querySelector('.nav-list');
-    const navLinks = document.querySelectorAll('.nav-link');
-    const body = document.body;
+  /* 1. Menu mobile */
+  const setMenu = open => {
+    burger.classList.toggle('active', open);
+    nav.classList.toggle('active', open);
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    if (open) $('a', nav).focus();
+  };
+  const isOpen = () => nav.classList.contains('active');
+  burger.addEventListener('click', () => setMenu(!isOpen()));
+  $$('a', nav).forEach(a => a.addEventListener('click', () => isOpen() && setMenu(false)));
+  $('#scrim').addEventListener('click', () => setMenu(false));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && isOpen()) { setMenu(false); burger.focus(); }
+  });
+  matchMedia('(min-width: 769px)').addEventListener('change', e => e.matches && setMenu(false));
 
-    /**
-     * Alterna o estado do menu (Abre/Fecha)
-     */
-    const toggleMenu = () => {
-        hamburger.classList.toggle('active');
-        navList.classList.toggle('active');
-        
-        // Adiciona classe ao body para bloquear o scroll lateral/fundo
-        if (navList.classList.contains('active')) {
-            body.classList.add('menu-open');
-        } else {
-            body.classList.remove('menu-open');
-        }
-    };
+  /* 2. Header com blur ao rolar */
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    header.classList.toggle('scrolled', scrollY > 50);
+  };
+  addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
 
-    // Evento de clique no botão hambúrguer
-    if (hamburger) {
-        hamburger.addEventListener('click', (e) => {
-            e.stopPropagation(); // Evita propagação indesejada
-            toggleMenu();
-        });
-    }
+  /* 3. Reveal (IntersectionObserver) */
+  const reveals = $$('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('active'); io.unobserve(en.target); }
+    }), { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+  } else reveals.forEach(el => el.classList.add('active'));
 
-    // Fecha o menu automaticamente ao clicar em qualquer link da navegação
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            if (navList.classList.contains('active')) {
-                toggleMenu();
-            }
-        });
+  /* 4. Link ativo */
+  const links = $$('.nav-link');
+  const spy = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    links.forEach(l => {
+      const on = l.getAttribute('href') === '#' + en.target.id;
+      l.classList.toggle('active-link', on);
+      on ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current');
     });
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  $$('main section[id]').forEach(s => spy.observe(s));
 
-    // Fecha o menu se o usuário clicar fora da área do menu lateral
-    document.addEventListener('click', (e) => {
-        if (navList.classList.contains('active') && !navList.contains(e.target) && !hamburger.contains(e.target)) {
-            toggleMenu();
-        }
+  /* 5. Parallax do hero (só desktop com mouse, respeita reduced motion) */
+  const hero = $('.hero'), card = $('.code-card'), glow = $('.hero-bg-glow');
+  if (card && matchMedia('(hover: hover) and (min-width: 1025px)').matches && !reduce) {
+    let raf = 0, x = 0, y = 0;
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      x = (e.clientX - r.left) / r.width - 0.5;
+      y = (e.clientY - r.top) / r.height - 0.5;
+      raf = raf || requestAnimationFrame(() => {
+        raf = 0;
+        card.style.transform = `perspective(1000px) rotateX(${-y * 14}deg) rotateY(${x * 14}deg)`;
+        glow.style.transform = `translate(${x * 60}px, ${y * 60}px)`;
+      });
     });
+    hero.addEventListener('pointerleave', () => { card.style.transform = ''; glow.style.transform = ''; });
+  }
 
-
-    /* ==========================================================================
-       2. EFEITO DE SCROLL NO HEADER (BLUR E BACKGROUND)
-       ========================================================================== */
-    const header = document.getElementById('header');
-
-    const handleHeaderScroll = () => {
-        if (window.scrollY > 50) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
-        }
-    };
-
-    window.addEventListener('scroll', handleHeaderScroll);
-
-
-    /* ==========================================================================
-       3. SCROLL REVEAL (ANIMAÇÃO DE ENTRADA DOS ELEMENTOS)
-       ========================================================================== */
-    const revealElements = document.querySelectorAll('.reveal');
-
-    const checkReveal = () => {
-        // Define que a animação dispara quando o item está a 85% da altura da tela
-        const triggerBottom = window.innerHeight * 0.85;
-
-        revealElements.forEach(el => {
-            const elementTop = el.getBoundingClientRect().top;
-
-            if (elementTop < triggerBottom) {
-                el.classList.add('active');
-            }
-        });
-    };
-
-    // Registra o evento de scroll para as animações
-    window.addEventListener('scroll', checkReveal);
-    // Executa uma vez no carregamento para itens que já estão visíveis
-    checkReveal();
-
-
-    /* ==========================================================================
-       4. NAVEGAÇÃO ATIVA (ACTIVE LINK NO SCROLL)
-       ========================================================================== */
-    const sections = document.querySelectorAll('section[id]');
-
-    const scrollActive = () => {
-        const scrollY = window.pageYOffset;
-
-        sections.forEach(current => {
-            const sectionHeight = current.offsetHeight;
-            const sectionTop = current.offsetTop - 100; // Ajuste baseado na altura do header
-            const sectionId = current.getAttribute('id');
-            const link = document.querySelector(`.nav-list a[href*=${sectionId}]`);
-
-            if (link) {
-                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-                    link.classList.add('active-link');
-                } else {
-                    link.classList.remove('active-link');
-                }
-            }
-        });
-    };
-
-    window.addEventListener('scroll', scrollActive);
-
-
-    /* ==========================================================================
-       5. INTERATIVIDADE DO HERO (PARALLAX E MOVIMENTO DO MOUSE)
-       ========================================================================== */
-    const codeCard = document.querySelector('.code-card');
-    const heroGlow = document.querySelector('.hero-bg-glow');
-
-    /**
-     * Aplica inclinação 3D no card de código baseada na posição do mouse
-     */
-    const handleHeroParallax = (e) => {
-        if (window.innerWidth > 1024) { // Executa apenas em desktops para performance
-            const mouseX = e.clientX;
-            const mouseY = e.clientY;
-
-            // Calcula o centro da tela
-            const centerX = window.innerWidth / 2;
-            const centerY = window.innerHeight / 2;
-
-            // Determina a intensidade da inclinação
-            const percentX = (mouseX - centerX) / centerX;
-            const percentY = (mouseY - centerY) / centerY;
-
-            if (codeCard) {
-                const rotateX = percentY * -10; // Inclinação no eixo X
-                const rotateY = percentX * 10;  // Inclinação no eixo Y
-                codeCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-            }
-
-            if (heroGlow) {
-                const moveX = percentX * 30;
-                const moveY = percentY * 30;
-                heroGlow.style.transform = `translate(${moveX}px, ${moveY}px)`;
-            }
-        }
-    };
-
-    // Detecta movimento do mouse na seção hero
-    window.addEventListener('mousemove', handleHeroParallax);
-
-
-    /* ==========================================================================
-       6. OTIMIZAÇÃO DE PERFORMANCE (DEBOUNCE/THROTTLE)
-       ========================================================================== */
-    // Função utilitária para evitar excesso de processamento no resize
-    let resizeTimer;
-    window.addEventListener('resize', () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-            // Se a tela for redimensionada para desktop, remove bloqueio de scroll
-            if (window.innerWidth > 768) {
-                body.classList.remove('menu-open');
-                if (navList.classList.contains('active')) {
-                    toggleMenu();
-                }
-            }
-        }, 250);
-    });
-
+  /* 6. Ano do rodapé */
+  $('#year').textContent = new Date().getFullYear();
 });
