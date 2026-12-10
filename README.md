@@ -1,7 +1,3 @@
-# Mateus Calixto | Software Developer Portfolio
-
-Este é o repositório do meu portfólio pessoal, projetado para apresentar meus projetos e habilidades técnicas como desenvolvedor Front-end e especialista em Firebase.
-
 ![Preview](https://mateuscalixto.com.br/og-image.png) 
 
 ## Tecnologias Utilizadas
